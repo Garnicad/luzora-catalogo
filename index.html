@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#E9DCC9">
+<title>Luz Ora · Catálogo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cálido, artesanal, de fiesta de velitas
+   IDEA: la marca se enciende — la L de "Luz" es una vela de verdad
+   PICTURE: las fotos reales de las velas, grandes, una a la vez
+   COLOUR: fondo #E9DCC9, texto #4A2E24, botones #F05A28 (colores de la marca)
+   TYPE: Marcellus + Outfit; LAYOUT: intro a pantalla completa → carrusel centrado, pensado primero para celular */
+:root{color-scheme:light;--bg:#E9DCC9;--ink:#4A2E24;--btn:#F05A28;--mute:#4A2E24b3}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
+
+/* ---------- LOGO: la L es una vela ---------- */
+.logo{font-family:Marcellus,Georgia,serif;display:flex;align-items:baseline;justify-content:center;line-height:1;color:var(--ink);white-space:nowrap}
+.logo svg{height:1.2em;width:auto;overflow:visible;margin-right:-.02em}
+.logo .ora{margin-left:.28em}
+.fl{transform-origin:50% 100%;transform-box:fill-box;animation:flick 1.7s ease-in-out infinite}
+@keyframes flick{0%,100%{transform:scale(1) skewX(0)}30%{transform:scale(1.06,.94) skewX(3deg)}60%{transform:scale(.95,1.06) skewX(-3deg)}}
+
+/* ---------- INTRO ---------- */
+#intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:var(--bg);transition:opacity .9s ease,visibility .9s}
+#intro.out{opacity:0;visibility:hidden}
+#intro .logo{font-size:clamp(60px,17vw,120px)}
+#intro .wax{transform-origin:50% 100%;transform-box:fill-box;animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
+#intro .wick{opacity:0;animation:show .3s 1s forwards}
+#intro .flame{transform-origin:50% 100%;transform-box:fill-box;transform:scale(0);animation:ignite .55s 1.3s cubic-bezier(.3,1.6,.5,1) forwards}
+#intro .flame .fl{animation-delay:1.9s}
+#intro .halo{opacity:0;animation:show .8s 1.35s forwards,breathe 2.4s 2.2s ease-in-out infinite}
+#intro .rest span{display:inline-block;opacity:0;transform:translateY(.2em);animation:up .7s forwards}
+#intro .rest span:nth-child(1){animation-delay:1.75s}
+#intro .rest span:nth-child(2){animation-delay:2.05s}
+.tag{text-align:center;margin-top:14px;font-size:clamp(15px,4vw,18px);opacity:0;animation:show .8s 2.5s forwards}
+#skip{position:absolute;bottom:max(22px,env(safe-area-inset-bottom));left:50%;translate:-50% 0;background:none;border:1.5px solid var(--ink);color:var(--ink);border-radius:99px;padding:10px 22px;font:inherit;min-height:44px;cursor:pointer}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes show{to{opacity:1}}
+@keyframes up{to{opacity:1;transform:none}}
+@keyframes ignite{to{transform:scale(1)}}
+@keyframes breathe{50%{opacity:.55}}
+
+/* ---------- CATÁLOGO ---------- */
+main{min-height:100svh;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
+header{padding:max(22px,env(safe-area-inset-top)) 16px 0;text-align:center}
+header .logo{font-size:clamp(40px,8vw,58px)}
+header p{margin:8px auto 0;max-width:34ch;font-size:15px}
+.ribbon{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-size:15px;font-weight:600}
+.ribbon svg{width:24px;height:24px;flex:none}
+.stage{flex:1;position:relative;display:flex;align-items:center}
+.track{width:100%;display:flex;gap:clamp(12px,3vw,26px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:18px calc(50% - min(37vw,170px)) 18px;-webkit-overflow-scrolling:touch}
+.track::-webkit-scrollbar{display:none}
+.card{flex:0 0 min(74vw,340px);scroll-snap-align:center;display:grid;gap:10px;text-align:center;transform:scale(.88);opacity:.55;transition:transform .45s ease,opacity .45s ease}
+.card.on{transform:scale(1);opacity:1}
+.pic{aspect-ratio:3/4;max-height:58svh;width:100%;margin:0 auto;border-radius:20px;overflow:hidden;background:#1e120c;box-shadow:0 18px 40px -18px #4A2E2499;transition:box-shadow .45s}
+.card.on .pic{box-shadow:0 26px 50px -20px #4A2E24cc}
+.pic img{width:100%;height:100%;object-fit:contain;display:block}
+.card h2{margin:4px 0 0;font:400 24px/1.1 Marcellus,Georgia,serif;text-wrap:balance}
+.buy{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:99px;background:var(--btn);color:#fff;font-weight:600;font-size:18px;text-decoration:none;box-shadow:0 8px 20px -8px #F05A28aa;transition:transform .15s}
+.buy span{font-weight:400;opacity:.9;margin-left:8px}
+.buy:active{transform:scale(.97)}
+.buy:focus-visible,.nav:focus-visible,#skip:focus-visible,.dot:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.nav{position:absolute;top:50%;translate:0 -50%;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font-size:24px;cursor:pointer;display:grid;place-items:center}
+.prev{left:max(2vw,8px)}.next{right:max(2vw,8px)}
+.dots{display:flex;justify-content:center;gap:2px}
+.dot{width:28px;height:28px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.dot::after{content:"";width:8px;height:8px;border-radius:99px;background:#4A2E2440;transition:.3s}
+.dot.on::after{width:22px;background:var(--btn)}
+footer{text-align:center;font-size:14px;padding:12px 16px 22px}
+#toast{position:fixed;left:50%;bottom:24px;translate:-50% 30px;opacity:0;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-size:15px;max-width:calc(100vw - 32px);text-align:center;transition:.35s;z-index:30;pointer-events:none}
+#toast.on{opacity:1;translate:-50% 0}
+@keyframes nudge{50%{transform:translateX(8px)}}
+@media(max-width:600px){
+  .nav{display:none}
+  header p{font-size:14px;margin-top:4px}
+  .ribbon{font-size:14px;margin-top:8px}
+  .track{gap:12px;padding:12px calc(50% - 37vw) 14px}
+  .card{flex-basis:74vw;gap:8px}
+  .card h2{font-size:21px}
+  footer{font-size:13px;padding:8px 16px 16px}
+}
+@media(max-width:600px) and (max-height:680px){header p{display:none}.pic{max-height:50svh}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- Vela en forma de L (se usa en la intro y en el encabezado) -->
+<template id="lsvg">
+<svg viewBox="0 0 92 172" role="img" aria-label="L">
+  <defs>
+    <linearGradient id="WX" x1="0" x2="1"><stop offset="0" stop-color="#e2c493"/><stop offset=".4" stop-color="#f8ead0"/><stop offset="1" stop-color="#cfa86e"/></linearGradient>
+    <radialGradient id="HL"><stop offset="0" stop-color="#F05A28" stop-opacity=".35"/><stop offset="1" stop-color="#F05A28" stop-opacity="0"/></radialGradient>
+    <linearGradient id="FG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F05A28"/><stop offset=".55" stop-color="#ffab3d"/><stop offset="1" stop-color="#fff1bf"/></linearGradient>
+  </defs>
+  <circle class="halo" cx="22" cy="42" r="34" fill="url(#HL)"/>
+  <g class="wax">
+    <path d="M6 78 Q6 70 14 70 L30 70 Q38 70 38 78 L38 140 L80 140 Q88 140 88 148 L88 164 Q88 172 80 172 L14 172 Q6 172 6 164 Z" fill="url(#WX)" stroke="#4A2E24" stroke-opacity=".25" stroke-width="1.5"/>
+    <path d="M6 78 Q6 70 14 70 L30 70 Q38 70 38 78 L38 84 Q30 90 22 85 Q13 80 6 87 Z" fill="#fff7e8"/>
+    <path d="M38 140 L80 140 Q88 140 88 148 L88 164 Q88 172 80 172 L74 172 L74 152 Q74 146 68 146 L38 146 Z" fill="#4A2E24" opacity=".1"/>
+  </g>
+  <path class="wick" d="M22 71 Q21 63 23 58" stroke="#4A2E24" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <g class="flame"><g class="fl">
+    <path d="M23 60 C10 50 15 32 23 16 C31 32 36 50 23 60 Z" fill="url(#FG)"/>
+    <path d="M23 58 C18 52 19 45 23 38 C27 45 28 52 23 58 Z" fill="#fff6d6"/>
+  </g></g>
+</svg>
+</template>
+
+<div id="intro">
+  <div>
+    <div class="logo" aria-label="Luz Ora"><span class="lslot"></span><span class="rest"><span>uz</span><span class="ora">Ora</span></span></div>
+    <div class="tag">Velas artesanales hechas a mano</div>
+  </div>
+  <button id="skip" type="button">Ver catálogo →</button>
+</div>
+
+<main>
+  <header>
+    <h1 class="logo" aria-label="Luz Ora" style="margin:0;font-weight:400"><span class="lslot"></span><span>uz</span><span class="ora">Ora</span></h1>
+    <p>Velas artesanales para esta noche de velitas.</p>
+    <div class="ribbon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h11v10H2zM13 9h4l4 4v3h-8z"/><circle cx="6" cy="17.5" r="1.8" fill="var(--bg)"/><circle cx="17" cy="17.5" r="1.8" fill="var(--bg)"/></svg><span>Envíos a toda Colombia</span></div>
+  </header>
+
+  <section class="stage" aria-label="Catálogo de velas">
+    <div class="track" id="track" tabindex="0"></div>
+    <button class="nav prev" type="button" aria-label="Vela anterior">‹</button>
+    <button class="nav next" type="button" aria-label="Vela siguiente">›</button>
+  </section>
+  <div class="dots" id="dots"></div>
+  <footer>Toca <b>Comprar</b> y te llevamos al chat de Instagram con tu vela.</footer>
+</main>
+<div id="toast" role="status"></div>
+
+<script>
+{
+/* ======== CONFIGURA AQUÍ ======== */
+const IG_USER = "_luz_ora_";   // ← tu usuario de Instagram, sin @
+const PRICE = "$25.000";
+// ref = código de la "Ref URL" de ManyChat para cada vela
+const VELAS = [
+  {name:"Virgen Maternal",    ref:"virgen_maternal", img:"img/virgen-maternal.jpg"},
+  {name:"Guardián de la Luz", ref:"guardian",        img:"img/guardian.jpg"},
+  {name:"Aura Celestial",     ref:"aura",            img:"img/aura.jpg"},
+  {name:"Canto de Luz",       ref:"canto",           img:"img/canto.jpg"},
+  {name:"Susurro Divino",     ref:"susurro",         img:"img/susurro.jpg"},
+  {name:"Virgen del Abrazo",  ref:"virgen_abrazo",   img:"img/virgen-abrazo.jpg"}
+];
+/* ================================ */
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tpl = document.getElementById("lsvg");
+document.querySelectorAll(".lslot").forEach((s,n) => {
+  const svg = tpl.content.firstElementChild.cloneNode(true);
+  if (n > 0) { // segunda copia: ids únicos para los degradados
+    svg.innerHTML = svg.innerHTML.replace(/\b(WX|HL|FG)\b/g, "$1b");
+    svg.setAttribute("aria-hidden","true");
+  }
+  s.replaceWith(svg);
+});
+
+const msg = v => `Hola! Quiero la vela ${v.name} 🕯️`;
+const link = v => `https://ig.me/m/${encodeURIComponent(IG_USER)}?ref=${encodeURIComponent(v.ref)}`;
+
+const track = document.getElementById("track"), dots = document.getElementById("dots");
+track.innerHTML = VELAS.map((v,i) => `<article class="card" data-i="${i}">
+  <div class="pic"><img src="${esc(v.img)}" alt="Vela ${esc(v.name)}, ${PRICE}" ${i>1?'loading="lazy"':''}></div>
+  <h2>${esc(v.name)}</h2>
+  <a class="buy" href="${esc(link(v))}" target="_blank" rel="noopener" data-i="${i}">Comprar<span>· ${PRICE}</span></a>
+</article>`).join("");
+dots.innerHTML = VELAS.map((v,i) => `<button class="dot" type="button" aria-label="Ver ${esc(v.name)}" data-i="${i}"></button>`).join("");
+
+const cards = [...track.children], dotEls = [...dots.children];
+let cur = 0;
+const setOn = i => { cur = i; cards.forEach((c,k)=>c.classList.toggle("on",k===i)); dotEls.forEach((d,k)=>d.classList.toggle("on",k===i)); };
+const go = i => { i = (i + cards.length) % cards.length; cards[i].scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"}); };
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.intersectionRatio > .6) setOn(+e.target.dataset.i); }), {root:track, threshold:[.6]});
+cards.forEach(c => io.observe(c));
+cards.forEach((c,i) => c.addEventListener("click", e => { if (!e.target.closest(".buy") && i !== cur) go(i); }));
+document.querySelector(".prev").onclick = () => go(cur-1);
+document.querySelector(".next").onclick = () => go(cur+1);
+dotEls.forEach((d,i) => d.onclick = () => go(i));
+document.addEventListener("keydown", e => { if (e.key==="ArrowRight") go(cur+1); if (e.key==="ArrowLeft") go(cur-1); });
+setOn(0);
+
+const toast = document.getElementById("toast");
+let tt;
+const say = t => { toast.textContent = t; toast.classList.add("on"); clearTimeout(tt); tt = setTimeout(()=>toast.classList.remove("on"), 3200); };
+track.addEventListener("click", e => {
+  const b = e.target.closest(".buy"); if (!b) return;
+  const v = VELAS[+b.dataset.i];
+  try { navigator.clipboard.writeText(msg(v)).then(()=>say("Abriendo el chat… si no aparece tu vela, pega el mensaje 📋"), ()=>say("Abriendo el chat de Instagram…")); }
+  catch(_) { say("Abriendo el chat de Instagram…"); }
+});
+
+const intro = document.getElementById("intro");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const close = () => { intro.classList.add("out"); setTimeout(()=>cards[0].scrollIntoView({inline:"center",block:"nearest"}), 50); };
+document.getElementById("skip").onclick = close;
+setTimeout(close, reduce ? 600 : 4200);
+}
+</script>
+</body>
+</html>
