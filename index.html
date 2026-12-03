@@ -143,14 +143,14 @@ footer{text-align:center;font-size:14px;padding:12px 16px 22px}
 /* ======== CONFIGURA AQUÍ ======== */
 const IG_USER = "_luz_ora_";   // ← tu usuario de Instagram, sin @
 const PRICE = "$25.000";
-// ref = código de la "Ref URL" de ManyChat para cada vela
+// ref = código de la "Ref URL" de ManyChat para cada vela (ManyChat manda la foto y el mensaje al abrir el chat)
 const VELAS = [
-  {name:"Virgen Maternal",    ref:"virgen_maternal", img:"img/virgen-maternal.jpg"},
-  {name:"Guardián de la Luz", ref:"guardian",        img:"img/guardian.jpg"},
-  {name:"Aura Celestial",     ref:"aura",            img:"img/aura.jpg"},
-  {name:"Canto de Luz",       ref:"canto",           img:"img/canto.jpg"},
-  {name:"Susurro Divino",     ref:"susurro",         img:"img/susurro.jpg"},
-  {name:"Virgen del Abrazo",  ref:"virgen_abrazo",   img:"img/virgen-abrazo.jpg"}
+  {name:"Virgen Maternal",    ref:"w64486004", img:"img/virgen-maternal.jpg"},
+  {name:"Guardián de la Luz", ref:"w64486039" img:"img/guardian.jpg"},
+  {name:"Aura Celestial",     ref:"w64486078" img:"img/aura.jpg"},
+  {name:"Canto de Luz",       ref:"w64486109" img:"img/canto.jpg"},
+  {name:"Susurro Divino",     ref:"w64486137" img:"img/susurro.jpg"},
+  {name:"Virgen del Abrazo",  ref:"",   img:"img/virgen-abrazo.jpg"}
 ];
 /* ================================ */
 
@@ -172,7 +172,7 @@ const toPng = src => fetch(src).then(r => r.blob()).then(createImageBitmap).then
   c.getContext("2d").drawImage(bm, 0, 0);
   return new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(), "image/png"));
 });
-const link = v => `https://ig.me/m/${encodeURIComponent(IG_USER)}?ref=${encodeURIComponent(v.ref)}`;
+const link = v => `https://ig.me/m/${encodeURIComponent(IG_USER)}` + (v.ref ? `?ref=${encodeURIComponent(v.ref)}` : "");
 
 const track = document.getElementById("track"), dots = document.getElementById("dots");
 track.innerHTML = VELAS.map((v,i) => `<article class="card" data-i="${i}">
