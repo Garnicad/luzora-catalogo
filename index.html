@@ -165,7 +165,13 @@ document.querySelectorAll(".lslot").forEach((s,n) => {
   s.replaceWith(svg);
 });
 
-const msg = v => `Hola! Quiero la vela ${v.name} 🕯️`;
+const msg = v => `¡Hola! 😍 Me enamoré de la vela ${v.name} y la quiero para esta noche de velitas 🕯️✨ ¿Me ayudas a pedirla?`;
+// foto de la vela convertida a PNG (el portapapeles solo acepta PNG)
+const toPng = src => fetch(src).then(r => r.blob()).then(createImageBitmap).then(bm => {
+  const c = document.createElement("canvas"); c.width = bm.width; c.height = bm.height;
+  c.getContext("2d").drawImage(bm, 0, 0);
+  return new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(), "image/png"));
+});
 const link = v => `https://ig.me/m/${encodeURIComponent(IG_USER)}?ref=${encodeURIComponent(v.ref)}`;
 
 const track = document.getElementById("track"), dots = document.getElementById("dots");
@@ -195,8 +201,18 @@ const say = t => { toast.textContent = t; toast.classList.add("on"); clearTimeou
 track.addEventListener("click", e => {
   const b = e.target.closest(".buy"); if (!b) return;
   const v = VELAS[+b.dataset.i];
-  try { navigator.clipboard.writeText(msg(v)).then(()=>say("Abriendo el chat… si no aparece tu vela, pega el mensaje 📋"), ()=>say("Abriendo el chat de Instagram…")); }
-  catch(_) { say("Abriendo el chat de Instagram…"); }
+  const text = msg(v);
+  const textOnly = () => {
+    try { navigator.clipboard.writeText(text).then(()=>say("Copiamos tu mensaje 📋 Pégalo en el chat y envíalo"), ()=>say("Abriendo el chat de Instagram…")); }
+    catch(_) { say("Abriendo el chat de Instagram…"); }
+  };
+  // foto + mensaje juntos en el portapapeles (se crea dentro del clic para que Safari lo permita)
+  if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
+    try {
+      const item = new ClipboardItem({"image/png": toPng(v.img), "text/plain": new Blob([text], {type:"text/plain"})});
+      navigator.clipboard.write([item]).then(()=>say("Copiamos la foto y tu mensaje 📋 Pégalos en el chat"), textOnly);
+    } catch(_) { textOnly(); }
+  } else textOnly();
 });
 
 const intro = document.getElementById("intro");
